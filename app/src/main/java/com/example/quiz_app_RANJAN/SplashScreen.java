@@ -1,0 +1,55 @@
+package com.example.quiz_app_RANJAN;
+
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.TextureView;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Calendar;
+
+public class SplashScreen extends AppCompatActivity {
+    Animation topAnim, bottomAnim;
+    TextView appName, developer, description;
+    ImageView imageView;
+
+
+    @SuppressLint("WrongViewCast")
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_splash_screen);
+
+        appName = findViewById(R.id.appName);
+        developer = findViewById(R.id.developer);
+        description = findViewById((R.id.description));
+        imageView = findViewById(R.id.imageView);
+        topAnim = AnimationUtils.loadAnimation(this, R.anim.top_animation);
+        bottomAnim = AnimationUtils.loadAnimation(this, R.anim.bottom_animation);
+        imageView.setAnimation(topAnim);
+        appName.setAnimation(bottomAnim);
+        description.setAnimation(bottomAnim);
+        developer.setAnimation(bottomAnim);
+
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                Intent intent = new Intent(SplashScreen.this, Home.class);
+                startActivity(intent);
+                finish();
+            }
+        },3000);
+
+
+    }
+}
